@@ -15,25 +15,16 @@
 - [ ] handle bigfiles
 
 ## Plugins included:
-- [ ] friendly-snippets 
+- [x] friendly-snippets 
 - blink.cmp 
 - gitsigns.nvim 
 - lualine.nvim 
 - catppuccin 
 - render-markdown.nvim 
-- leap 
-    - flash.nvim 
+- flash.nvim 
 - mason.nvim 
-    - mason-lspconfig.nvim 
+- mason-lspconfig.nvim 
 - nvim-web-devicons 
-    - mini.icons 
 - nvim-lspconfig 
-    - nvim-treesitter 
+- nvim-treesitter 
 - which-key.nvim 
-    - lazy.nvim 
-    - lazydev.nvim 
-    - snacks.nvim 
-    - vim-dadbod 
-    - vim-dadbod-completion 
-    - vim-dadbod-ui 
-    - vim-fugitive 

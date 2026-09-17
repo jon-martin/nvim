@@ -75,26 +75,26 @@ wk.add({
     { '<leader>sgc', '<cmd>FzfLua git_commits<cr>',      desc = 'git Commits' },
     { '<leader>sgb', '<cmd>FzfLua git_bcommits<cr>',     desc = 'git Buffer commits' },
     { '<leader>sgr', '<cmd>FzfLua git_branches<cr>',     desc = 'git bRanches' },
-    -- Formatting
-    { '<leader>f',                                                                                              group = 'Format' },
-    { '<leader>fs', '<cmd>%s/^.*$/\'&\',/g<CR>G$xgg0vG$"+y',                                                    desc = 'SQLify' },
-    { '<leader>fo', '<cmd>%s/^.*$/& OR /g<CR>G$xxxgg0vG$"+y',                                                   desc = 'ORify' },
-    { '<leader>fx', '<cmd>%! xmllint --format -<cr>',                                                           desc = 'XML prettyprint' },
-    { '<leader>fj', '<cmd>%! jq .<cr>',                                                                         desc = 'Json prettyprint' },
-    { '<leader>fc', 'ggI|<esc>A|<esc>:s/\\s\\+/\\|\\|/g<cr>:%s/\\s\\+/\\|/g<cr>:%s/^/\\|/g<cr>:%s/$/\\|/g<cr>', desc = 'Confluence prettyprint' },
-    { '<leader>fd', ':%s/\\(\\d\\{2}:\\d\\{2}\\):\\d\\{2}\\.\\d\\{3}/\\1/g<cr>',                                desc = 'Dateformat' },
-    { '<leader>fm', '0y$!!echo "$((<c-r>"))"<cr>O<esc>p',                                                       desc = 'Math' },
-    -- Visual Formatting
-    { '<leader>f',                                                                                              group = "Format", mode = 'v' },
-    { '<leader>fs', "J<cmd>s/ /','/g<cr>I'<esc>A'<esc>V\"+y",                                                   mode = 'v', desc = 'Sqlify' },
-    { '<leader>fo', "J<cmd>s/ / OR /g<cr>V\"+y",                                                                mode = 'v', desc = 'ORify' },
-    { '<leader>fc', "<esc>o```<esc>gvo<esc>O```",                                                               mode = 'v', desc = 'markup Code-block' },
     -- Quickfix list
     { '<leader>q',                                       group = 'Quickfix-list' },
     { '<leader>qo', '<cmd>copen<CR>',                    desc = 'Open quickfix list' },
     { '<leader>qq', '<cmd>cclose<CR>',                   desc = 'Quit quickfix list' },
     { '<leader>qv', '<cmd>vsplit<cr><cmd>cnext<cr>',     desc = 'open next quickfix-item in Vertical split' },
     { '<leader>qh', '<cmd>split<cr><cmd>cnext<cr>',      desc = 'open next quickfix-item in Horizontal split' },
+    -- Git
+    { '<leader>g',                                       group = 'Gitsigns' },
+    { '<leader>ga', '<cmd>!git add %<cr>',               desc = 'Add' },
+    { '<leader>gp', '<cmd>!git pull<cr>',                desc = 'pull' },
+    { '<leader>gP', '<cmd>!git push<cr>',                desc = 'Push' },
+    { '<leader>gs', '<cmd>!git stash<cr>',               desc = 'Stash' },
+    { '<leader>gS', '<cmd>!git stash pop<cr>',           desc = 'Stash pop' },
+    { '<leader>gB', require('gitsigns').blame,           desc = 'Blame' },
+    { '<leader>gb', require('gitsigns').blame_line,      desc = 'blame' },
+    { '<leader>gr', require('gitsigns').reset_hunk,      desc = 'Reset Hunk' },
+    { '<leader>gv', require('gitsigns').preview_hunk,    desc = 'preView Hunk' },
+    { '<leader>gq', require('gitsigns').setqflist,       desc = 'set Quicfix-list' },
+    { '<leader>gd', require('gitsigns').diffthis,        desc = 'Diffthis' },
+    { '<leader>gw', require('gitsigns').toggle_word_diff,desc = 'toggle Word diff' },
     -- Helpers
     { '<leader>h',                                       group = 'Helpers' },
     { '<leader>hn',  '<cmd>enew<cr>',                    desc = 'New buffer' },
@@ -111,20 +111,22 @@ wk.add({
     { '<leader>hv', '<cmd>vsplit<cr><cmd>lnext<cr>',     desc = 'open next location-item in Vertical split' },
     { '<leader>hh', '<cmd>split<cr><cmd>lnext<cr>',      desc = 'open next location-item in Horizontal split' },
     { '<leader>hw', '<cmd>lcd %:p:h<cr>',                desc = 'set file path as window working directory' },
-    -- Git
-    { '<leader>g',                                       group = 'Gitsigns' },
-    { '<leader>ga', '<cmd>!git add %<cr>',               desc = 'Add' },
-    { '<leader>gp', '<cmd>!git pull<cr>',                desc = 'pull' },
-    { '<leader>gP', '<cmd>!git push<cr>',                desc = 'Push' },
-    { '<leader>gs', '<cmd>!git stash<cr>',               desc = 'Stash' },
-    { '<leader>gS', '<cmd>!git stash pop<cr>',           desc = 'Stash pop' },
-    { '<leader>gB', require('gitsigns').blame,           desc = 'Blame' },
-    { '<leader>gb', require('gitsigns').blame_line,      desc = 'blame' },
-    { '<leader>gr', require('gitsigns').reset_hunk,      desc = 'Reset Hunk' },
-    { '<leader>gv', require('gitsigns').preview_hunk,    desc = 'preView Hunk' },
-    { '<leader>gq', require('gitsigns').setqflist,       desc = 'set Quicfix-list' },
-    { '<leader>gd', require('gitsigns').diffthis,        desc = 'Diffthis' },
-    { '<leader>gw', require('gitsigns').toggle_word_diff,desc = 'toggle Word diff' },
+    { '<leader>hW', '<cmd>lcd %:p:h:h<cr>',              desc = 'set file parent path as window working directory' },
+    -- Formatting
+    { '<leader>f',                                                                                              group = 'Format' },
+    { '<leader>fs', '<cmd>%s/^.*$/\'&\',/g<CR>G$xgg0vG$"+y',                                                    desc = 'SQLify' },
+    { '<leader>fo', '<cmd>%s/^.*$/& OR /g<CR>G$xxxgg0vG$"+y',                                                   desc = 'ORify' },
+    { '<leader>fx', '<cmd>%! xmllint --format -<cr>',                                                           desc = 'XML prettyprint' },
+    { '<leader>fj', '<cmd>%! jq .<cr>',                                                                         desc = 'Json prettyprint' },
+    { '<leader>fc', 'ggI|<esc>A|<esc>:s/\\s\\+/\\|\\|/g<cr>:%s/\\s\\+/\\|/g<cr>:%s/^/\\|/g<cr>:%s/$/\\|/g<cr>', desc = 'Confluence prettyprint' },
+    { '<leader>fd', ':%s/\\(\\d\\{2}:\\d\\{2}\\):\\d\\{2}\\.\\d\\{3}/\\1/g<cr>',                                desc = 'Dateformat' },
+    { '<leader>fm', '0y$!!echo "$((<c-r>"))"<cr>O<esc>p',                                                       desc = 'Math' },
+    -- Visual Formatting
+    { '<leader>f',                                                                                              group = "Format", mode = 'v' },
+    { '<leader>fs', "J<cmd>s/ /', '/g<cr>I'<esc>A'<esc>V\"+y",                                                  mode = 'v', desc = 'Sqlify' },
+    { '<leader>f,', "J<cmd>s/ /,/g<cr>V\"+y",                                                                   mode = 'v', desc = 'Comma separated' },
+    { '<leader>fo', "J<cmd>s/ / OR /g<cr>V\"+y",                                                                mode = 'v', desc = 'ORify' },
+    { '<leader>fc', "<esc>o```<esc>gvo<esc>O```",                                                               mode = 'v', desc = 'markup Code-block' },
     -- Macros
     { '<leader>m',                                       group = 'Macros' },
     { '<leader>ms', '<cmd>set lazyredraw<cr>',           desc = 'Silence macros' },
@@ -139,15 +141,17 @@ wk.add({
 
 -- Moved from wk.add, because refresh of command line did not happen
 vim.keymap.set({ 'n' }, '<leader>N',  ':enew<cr>:w ~/Documents/notes/<c-r>=strftime(\'%Y-%m-%d\')<cr>-.md<left><left><left>', { desc = 'New note' })
-vim.keymap.set({ 'n' }, '<leader>gc', '<cr>:!git commit -am ""<left>',     { desc = 'Commit' })
-vim.keymap.set({ 'n' }, '<leader>mc', ':%!',                               { desc = 'Run command on buffer' })
-vim.keymap.set({ 'n' }, '<leader>mg', 'yiw:%g/<C-r>"/d<Left><Left>',       { desc = 'G-remove template' })
-vim.keymap.set({ 'n' }, '<leader>mG', 'yiw:%g!/<C-r>"/d<Left><Left>',      { desc = 'G-invert-remove template' })
-vim.keymap.set({ 'n' }, '<leader>mr', 'yiw:%s/<C-r>"//g<Left><Left>',      { desc = 'search-Replace template' })
-vim.keymap.set({ 'n' }, '<leader>mR', 'yiw:windo%s/<C-r>"//g<Left><Left>', { desc = 'search-Replace template across windows' })
-vim.keymap.set({ 'v' }, '<leader>mr', ':s/\\%V//g<left><left><left>',      { desc = 'search-Replace template' })
-vim.keymap.set({ 'v' }, '<leader>mg', ':g/^/norm! @',                      { desc = 'run macro template' })
-vim.keymap.set({ 'n' }, '<leader>ft', ':%! tr -s " " | column -t',         { desc = 'Table prettyprint' })
+vim.keymap.set({ 'n' }, '<leader>gc', '<cr>:!git commit -am ""<left>',      { desc = 'Commit' })
+vim.keymap.set({ 'n' }, '<leader>mc', ':%!',                                { desc = 'Run command on buffer' })
+vim.keymap.set({ 'n' }, '<leader>mg', 'yiw:%g/<C-r>"/d<Left><Left>',        { desc = 'G-remove template' })
+vim.keymap.set({ 'n' }, '<leader>mG', 'yiw:%g!/<C-r>"/d<Left><Left>',       { desc = 'G-invert-remove template' })
+vim.keymap.set({ 'n' }, '<leader>mr', 'yiw:s/<C-r>"//g<Left><Left>',        { desc = 'search-Replace line' })
+vim.keymap.set({ 'n' }, '<leader>mRR', 'yiw:%s/<C-r>"//g<Left><Left>',      { desc = 'search-Replace buffer' })
+vim.keymap.set({ 'n' }, '<leader>mRW', 'yiw:windo%s/<C-r>"//g<Left><Left>', { desc = 'search-Replace across windows' })
+vim.keymap.set({ 'v' }, '<leader>mr', ':s/\\%V//g<left><left><left>',       { desc = 'search-Replace template' })
+vim.keymap.set({ 'v' }, '<leader>mg', ':g/^/norm! @',                       { desc = 'run macro template' })
+vim.keymap.set({ 'n' }, '<leader>ft', ':%! tr -s " " | column -t',          { desc = 'Table prettyprint' })
+vim.keymap.set({ 'n' }, '<leader>hj', 'viWyi[pa](https://some-url/browse/Ea)',          { desc = 'Markdown link' })
 
 ---- Misc
 -- Flash

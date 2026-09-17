@@ -14,6 +14,7 @@ vim.opt.shiftwidth = 4     -- Number of spaces for indentation
 vim.opt.tabstop = 4        -- Number of spaces a tab counts for
 vim.opt.softtabstop = 4    -- Number of spaces when hitting <Tab>
 vim.opt.nrformats = 'unsigned'
+vim.opt.paste = true
 
 -- Folding
 vim.opt.foldmethod = 'manual'
