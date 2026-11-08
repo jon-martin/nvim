@@ -14,7 +14,7 @@ vim.opt.shiftwidth = 4     -- Number of spaces for indentation
 vim.opt.tabstop = 4        -- Number of spaces a tab counts for
 vim.opt.softtabstop = 4    -- Number of spaces when hitting <Tab>
 vim.opt.nrformats = 'unsigned'
-vim.opt.paste = true
+vim.opt.paste = false
 
 -- Folding
 vim.opt.foldmethod = 'manual'
@@ -61,3 +61,14 @@ vim.diagnostic.config({
   virtual_text = true,
   update_in_insert = false,
 })
+
+-- Autocomplete config
+vim.opt.autocomplete = true
+vim.opt.completeopt = {
+  "menu",
+  "menuone",
+  "noselect",
+  "popup",
+}
+vim.opt.pumheight = 8
+vim.opt.pumwidth = 40

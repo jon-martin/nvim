@@ -16,8 +16,8 @@ vim.pack.add {
     'https://github.com/nvim-tree/nvim-web-devicons',
     'https://github.com/nvim-tree/nvim-tree.lua',
     'https://github.com/nvim-lualine/lualine.nvim',
-    'https://github.com/jon-martin/friendly-snippets',
     'https://github.com/L3MON4D3/LuaSnip',
+    -- 'https://github.com/jon-martin/friendly-snippets',
 }
 
 require("mason").setup({})
@@ -32,12 +32,3 @@ require("config.parameters")
 require("config.keybinds")
 require("config.lsp")
 require("config.autocmds")
--- require("plugins.blink")
-
--- local uname = vim.uv.os_uname()
--- local is_mac = uname.sysname == "Darwin"
--- if is_mac then
---     local cmp = require('blink.cmp')
---     cmp.build():wait(60000)
---     cmp.setup()
--- end
